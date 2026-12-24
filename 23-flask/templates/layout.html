@@ -6,32 +6,47 @@
         <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
     </head>
     <body>
-        <h1>Aprendiendo Flask con Victor Robles</h1>
-        <hr/>
-        <ul>
-            <li>
-                <a href="/">Inicio</a>
-            </li>
-            <li>
-                <a href="{{ url_for('informacion') }}">Información</a>
-            </li>
-            <li>
-                <a href="{{ url_for('contacto') }}">Contacto</a>
-            </li>
-            <li>
-                <a href="{{ url_for('lenguajes') }}">Lenguajes de programación</a>
-            </li>
-        </ul>
-        <hr/>
+        <header>
+            <div id="logotipo">
+                <!-- Logo django -->
+                <img src="{{ url_for('static', filename='img/flask.png') }}" />
+                <h1>Proyecto con Django</h1>
+            </div>
+        </header>
 
-        <section id="content">
-            {% block content %}
-            {% endblock %}
-        </section>
-        <hr/>
+        <nav>
+            <ul>
+                <li>
+                    <a href="/">Inicio</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('informacion') }}">Información</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('contacto') }}">Contacto</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('lenguajes') }}">Lenguajes de programación</a>
+                </li>
+            </ul>
+        </nav>
+        <div class="barra">
+            <span class="esquina-izquierda"></span>
+            <span class="relleno-barra"></span>
+            <span class="esquina-derecha"></span>
+        </div>
+
+        <div id="content">
+            <div class="box">
+                {% block content %}
+                    <!--Codigo que viene de templates-->
+                    <strong>Contenido del bloque original!!</strong>
+                {% endblock %}
+            </div>
+        </div>
 
         <footer>
-            Máster en Python con Victor Robles
+            Master en Python &copy; Cristhian Mayuri
         </footer>
     </body>
 </html>
