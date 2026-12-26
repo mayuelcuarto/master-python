@@ -12,7 +12,9 @@ def date_now():
 
 @app.route('/')
 def index():
-    return render_template('index.html', dato1="Valor", dato2="Valor2", lista=["uno", "dos", "tres"])
+    edad = 16
+
+    return render_template('index.html', edad=edad , dato1="Valor", dato2="Valor2", lista=["uno", "dos", "tres"])
 
 @app.route('/informacion')
 @app.route('/informacion/<string:nombre>')
